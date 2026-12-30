@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Somewhere, in a Little World</title>
+<meta name="description" content="Somewhere to go when the world gets a little too loud.">
+<meta name="theme-color" content="#1c1424">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Little World">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/ui/icon-192.png">
+<link rel="apple-touch-icon" href="assets/ui/icon-192.png">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/interface.css">
+</head>
+<body>
+<main id="game"><canvas id="view" aria-label="The little world"></canvas></main>
+<div id="stick" aria-hidden="true"><i></i></div>
+
+<div id="hud">
+  <div id="clock"><span id="h-wx"></span><span id="h-time"></span><small id="h-day"></small><span id="h-coin"></span></div>
+  <div id="tickets"></div>
+</div>
+<div id="corner">
+  <button id="btn-book" type="button" aria-label="Open the journal"></button>
+  <button id="btn-pause" type="button" aria-label="Pause"><i></i><i></i></button>
+</div>
+<div id="place"></div>
+<div id="prompt"></div>
+<button id="btn-act" type="button" aria-label="Look closer" tabindex="-1"><i></i></button>
+<div id="toasts"></div>
+
+<section id="title" aria-label="Title">
+  <h1><span>Somewhere,</span> in a Little World</h1>
+  <p>Somewhere to go when the world gets a little too loud.</p>
+  <nav id="menu"></nav>
+</section>
+
+<div id="dialog">
+  <div class="face"><canvas id="d-face" class="px" width="30" height="30"></canvas></div>
+  <div class="words"><b id="d-name"></b><p id="d-text"></p><div id="d-opts"></div></div>
+  <i id="d-more"></i>
+</div>
+<div id="overlay"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<div id="fade"></div>
+<div id="loading"><p>Lighting the lamps</p><div><i id="bar"></i></div></div>
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#1c1424;color:#f0e0be;z-index:99">This little world needs JavaScript to wake up.</p></noscript>
+
+<script src="content/secret-letter.js"></script>
+<script src="content/music.js"></script>
+<script src="js/data-art.js"></script>
+<script src="js/data-text.js"></script>
+<script src="js/data-people.js"></script>
+<script src="js/save.js"></script>
+<script src="js/input.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/player.js"></script>
+<script src="js/actors.js"></script>
+<script src="js/cats.js"></script>
+<script src="js/animals.js"></script>
+<script src="js/events.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/story.js"></script>
+<script src="js/cafe.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/journal.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

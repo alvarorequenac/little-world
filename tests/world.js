@@ -4,7 +4,7 @@ module.exports = async (B, ok) => {
   await B.eval(require('./helpers') + 'T.auto(); LW.S.set.season="2"; LW.S.open=false;');
   for (const m in ENTRY) for (const season of m === 'village' ? [0, 1, 2, 3] : [2]) {
     const r = await B.eval(`LW.S.set.season='${season}'; T.go('${m}',${ENTRY[m]}); T.alone(); const bad=[]; let n=0; const seen=new Set();
-      const ids=new Set(['machine','counter','chalkboard','fire','cafebooks','piano','mirror','gramophone','sit','bench','lastbench','shelf','libshelf','readtable','libdesk','globe','flowerstand','bucket','flowercounter','bookcounter','fountain','stall','signpost','ivydoor','alleylamp','barrel','crate','postbox','exhibit','orrery','letterbox','arch','stack']);
+      const ids=new Set(['machine','counter','chalkboard','fire','cafebooks','piano','mirror','gramophone','sit','bench','lastbench','shelf','libshelf','readtable','libdesk','globe','flowerstand','bucket','flowercounter','bookcounter','fountain','stall','signpost','ivydoor','alleylamp','barrel','crate','postbox','exhibit','orrery','boat','arch','stack']);
       for(const o of LW.world.objs){ if(!o.id||!ids.has(o.id))continue; n++; const cells=T.cells.filter(c=>Math.hypot(c[0]-o.x,c[1]-o.y)<70); if(!T.stand(t=>t.o===o,cells)) bad.push(o.id+'@'+o.x+','+o.y+(o.n!==undefined?'#'+o.n:'')); }
       const key=new Set(T.cells.map(c=>(c[0]>>3)+','+(c[1]>>3))), can=(x,y,d=1)=>{const i=x>>3,j=y>>3;for(let a=-d;a<=d;a++)for(let b=-d;b<=d;b++)if(key.has((i+a)+','+(j+b)))return true;return false};
       const M=LW.MAPS['${m}']; for(const s of (M.spots&&M.spots.items)||[]){const q=LW.world.near(s[0],s[1]); if(!q||!can(q[0],q[1])) bad.push('spot '+s);}

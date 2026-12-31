@@ -220,7 +220,7 @@ def layouts(size, lights, water):
     v += [O("lamp_*", x, y, (6, 4), lamp=1) for x, y in lampxy]
     v += [O("fountain_*", 482, 404, (66, 30), id="fountain", anim=7), O("stall", 580, 340, (68, 22), id="stall"), O("signpost", 512, 500, (6, 4), id="signpost"), O("ivydoor", 204, 154, (38, 30), id="ivydoor", still=1), O("lamp_*", 216, 176, (6, 4), id="alleylamp", lamp=2)]
     v += [O("bench_*", x, y, (34, 8), id="bench") for x, y in ((400, 322), (420, 420), (560, 424), (808, 420), (690, 590), (270, 540))]
-    v += [O("barrel", 192, 226, (14, 8), id="barrel"), O("crate", 330, 432, (20, 8), id="crate"), O("crate", 194, 194, (18, 8)), O("postbox", 340, 252, (6, 4), id="postbox")]
+    v += [O("barrel", 192, 226, (14, 8), id="barrel"), O("crate", 330, 432, (20, 8), id="crate"), O("crate", 194, 194, (18, 8)), O("postbox", 340, 252, (6, 4), id="postbox"), O("boat", 748, 541, None, id="boat", ib=[728, 542, 44, 18])]
     v += [O("willow_*", 836, 430, (12, 8), sway=1), O("willow_*", 668, 366, (12, 8), sway=1), O("arch_*", 262, 610, None, id="arch")]
     trees = [("cherry", 420, 300), ("cherry", 356, 370), ("maple", 610, 470), ("oak", 146, 400), ("oak", 600, 640), ("maple", 380, 660), ("cherry", 540, 610), ("oak", 118, 540), ("maple", 332, 640), ("cherry", 760, 650), ("oak", 860, 620), ("maple", 640, 560), ("cherry", 60, 620), ("maple", 632, 200), ("oak", 592, 150), ("maple", 648, 130), ("oak", 440, 560), ("cherry", 926, 320), ("maple", 768, 300)]
     v += [O(k+"_*", x, y, (10, 6), sway=1) for k, x, y in trees]
@@ -268,7 +268,7 @@ def layouts(size, lights, water):
     M["cafe"] = dict(w=400, h=248, bg="cafe", bgs=["cafe", "cafe_green", "cafe_night"], wallh=64, objs=[
         O("counter", 68, 88, (112, 24), id="counter"), dict(s="espresso", x=36, y=88.2, lift=22, anim=6, id="machine", ib=[12, 84, 56, 12]), dict(s="grinder", x=64, y=88.2, lift=21), dict(s="cakedome", x=84, y=88.2, lift=21), dict(s="stack1", x=108, y=88.2, lift=20),
         wallobj("cupshelf", 44, 36, id="cupshelf"), wallobj("chalkboard", 100, 38, id="chalkboard", ib=[84, 84, 34, 12]), win(154), win(234),
-        O("fireplace", 296, 68, (56, 8), anim=8, fire=1, id="fire"), O("shelf0", 372, 72, (32, 14), id="cafebooks"),
+        O("bakery", 204, 83, (58, 12), id="bakery"), O("fireplace", 296, 68, (56, 8), anim=8, fire=1, id="fire"), O("shelf0", 372, 72, (32, 14), id="cafebooks"),
         O("table", 110, 152, (24, 10), table=0), O("table", 176, 196, (24, 10), table=1), O("table", 214, 134, (24, 10), table=2),
         O("piano", 38, 196, (48, 18), id="piano"), O("stool", 38, 216, None), O("mirror", 24, 136, (14, 6), id="mirror"), O("gramophone", 380, 124, (20, 10), anim=3, id="gramophone"),
         O("coatrack", 236, 238, (8, 4)), dict(s="candle", x=110, y=152.2, lift=17, anim=4, candle=1), dict(s="candle", x=176, y=196.2, lift=17, anim=4, candle=1), dict(s="candle", x=214, y=134.2, lift=17, anim=4, candle=1),
@@ -292,7 +292,7 @@ def layouts(size, lights, water):
     mo = []
     for i, (x, y) in enumerate(ped): mo += [O("pedestal", x, y, (20, 10), id="exhibit", n=i), dict(s=f"curio{i}", x=x, y=y+.1, lift=20), dict(s="dome", x=x, y=y+.2, ghost=1)]
     M["museum"] = dict(w=352, h=232, bg="museum", wallh=64, dark=1, objs=mo+[O("orrery", 176, 158, (40, 12), anim=5, id="orrery"), wallobj("pic_moon", 120, 34), wallobj("pic_moon", 232, 34), wallobj("curtaindoor", 176, 64)], lamps=[[72, 60], [176, 70], [280, 60]], doors=[dict(x=162, y=224, w=28, h=8, to="village", tx=204, ty=168)], spots=dict(cats=[[176, 190]]))
-    M["overlook"] = dict(w=352, h=272, bg="overlook", outdoor=1, dusk=1, objs=[O("cherry_0", 86, 178, (10, 6), sway=1), O("bench_1", 176, 158, (34, 8), id="lastbench"), O("lamp_1", 218, 158, (6, 4), lamp=1), O("postbox", 136, 160, (8, 5), id="letterbox"), O("pine_1", 14, 220), O("pine_1", 338, 214), O("pine_1", 326, 262), O("pine_1", 30, 268), O("cherry_0", 292, 196, (10, 6), sway=1), O("rosebush_0", 60, 214, (22, 8)), O("rosebush_0", 266, 230, (22, 8))]+[O("plant_lavender", x, y, None, sway=1) for x, y in ((110, 150), (120, 146), (242, 150), (254, 146), (264, 152), (100, 200), (240, 206), (128, 240), (222, 246))], doors=[dict(x=160, y=264, w=34, h=8, to="village", tx=612, ty=96)], spots=dict(cats=[[196, 176]]))
+    M["overlook"] = dict(w=352, h=272, bg="overlook", outdoor=1, dusk=1, objs=[O("cherry_0", 86, 178, (10, 6), sway=1), O("bench_1", 176, 158, (34, 8), id="lastbench"), O("lamp_1", 218, 158, (6, 4), lamp=1), O("pine_1", 14, 220), O("pine_1", 338, 214), O("pine_1", 326, 262), O("pine_1", 30, 268), O("cherry_0", 292, 196, (10, 6), sway=1), O("rosebush_0", 60, 214, (22, 8)), O("rosebush_0", 266, 230, (22, 8))]+[O("plant_lavender", x, y, None, sway=1) for x, y in ((110, 150), (120, 146), (242, 150), (254, 146), (264, 152), (100, 200), (240, 206), (128, 240), (222, 246))], doors=[dict(x=160, y=264, w=34, h=8, to="village", tx=612, ty=96)], spots=dict(cats=[[196, 176]]))
     ov = M["overlook"]; ov["w"] = 640     # the drawn land runs on either side, so a wide screen never sees an edge
     for o in ov["objs"]:
         o["x"] += 144

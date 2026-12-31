@@ -35,9 +35,10 @@ def cup(body, trim, motif=None, big=False):
     if motif == "stripe": s.h_(4, 8, 8, trim); s.h_(4, 11, 8, trim)
     if motif == "flower": s.disc(7.5, 9, 1.6, 1.6, "rose2"); s.set(7, 9, "amber3"); s.set(5, 11, "green3"); s.set(10, 11, "green3")
     if motif == "wave": [s.set(x, 9+(x % 4 in (1, 2)), "water4") for x in range(4, 12)]
+    if motif == "shell": s.poly([(5, 8), (10, 8), (7.5, 12)], "peach1"); s.v_(7, 8, 4, "peach3"); s.h_(6, 7, 4, "peach2")
     if motif == "crack": s.line(6, 6, 8, 9, "amber3"); s.line(8, 9, 7, 13, "amber3"); s.line(8, 9, 10, 10, "amber3")
     return s.outline()
-CUPS = {"plain": ("cream3", "cream1"), "burgundy": ("burg3", "amber2"), "moon": ("night3", "lav2", "moon"), "cat": ("peach2", "burg2", "cat"), "stars": ("lav0", "amber2", "stars"), "stripe": ("cream4", "green3", "stripe"), "flower": ("rose4", "rose1", "flower"), "wave": ("cream3", "water2", "wave"), "kintsugi": ("stone2", "amber2", "crack")}
+CUPS = {"plain": ("cream3", "cream1"), "burgundy": ("burg3", "amber2"), "moon": ("night3", "lav2", "moon"), "cat": ("peach2", "burg2", "cat"), "stars": ("lav0", "amber2", "stars"), "stripe": ("cream4", "green3", "stripe"), "flower": ("rose4", "rose1", "flower"), "wave": ("cream3", "water2", "wave"), "shell": ("peach4", "peach1", "shell"), "kintsugi": ("stone2", "amber2", "crack")}
 
 def add_items(at):
     A = lambda n, s: at.add("i_"+n, s)
@@ -72,6 +73,7 @@ def add_items(at):
     s = ic(); s.line(3, 13, 12, 2, "lav2", 2); s.poly([(5, 10), (8, 3), (14, 1), (12, 7), (7, 11)], "lav3"); s.line(3, 13, 12, 3, "cream4"); at.add("u_quill", s.outline())
     s = ic(); s.disc(7.5, 7.5, 5, 5, "stone3"); [s.rect(7.5+math.cos(a)*5.5-1, 7.5+math.sin(a)*5.5-1, 3, 3, "stone3") for a in [i*math.pi/4 for i in range(8)]]; s.disc(7.5, 7.5, 2, 2, "ink0"); at.add("u_gear", s.outline())
     s = ic(); s.rect(2, 9, 12, 5, "ink1"); s.disc(7.5, 8, 5, 4.4, "ink1"); s.rect(3, 2, 3, 4, "ink1"); s.rect(10, 2, 3, 4, "ink1"); s.set(5, 8, "amber3"); s.set(10, 8, "amber3"); s.set(5, 7, "amber3"); s.set(10, 7, "amber3"); s.h_(7, 10, 2, "rose2"); at.add("u_cat", s.outline())
+    s = ic(); s.disc(7.5, 10.5, 4, 3.2, "burg3"); [s.disc(x, y, 1.5, 1.9, "burg3") for x, y in ((3, 6.5), (6, 3.6), (9.4, 3.6), (12.3, 6.5))]; s.h_(5, 9, 4, "burg4"); at.add("u_paw", s.outline())
     s = ic(); s.disc(7.5, 7.5, 6, 6, "lav1"); [s.disc(*p, 1.6, 1.6, c) for p, c in (((5, 5), "rose2"), ((10, 5), "amber2"), ((5, 10), "green4"), ((10, 10), "water4"))]; at.add("u_star", s.outline())
     h = ["..xx.xx..", ".xhxxxxx.", ".xxxxxxx.", "..xxxxx..", "...xxx...", "....x...."]
     for n, c in (("heart", "burg4"), ("heart0", "stone2")): s = Spr(11, 9); s.art(1, 1, h, {"x": c, "h": mix(c, "cream4", .5)}); at.add(n, s.outline())

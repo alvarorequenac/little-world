@@ -16,7 +16,7 @@ module.exports = async (B, ok) => {
   await q('No Way In From the Sea', `T.vill(); await T.npc('caspian'); await T.npc('caspian'); const d=await T.drop('bottle'); await T.npc('caspian'); return {ok:!d&&LW.S.cups.wave===1,d};`);
   await q('The Defences', `T.vill(); await T.npc('nell'); await T.npc('nell'); const d=[]; for(let i=0;i<3;i++) d.push(await T.drop('chalk')); await T.npc('nell'); return {ok:LW.S.q.nell==='done'&&LW.S.items.childmap===1,d};`);
   await q('The key in the fountain, and the diary', `T.vill(); for(let i=0;i<3;i++) await T.use('fountain',['Drop']); const k=LW.S.items.key; T.go('library',192,234); LW.cats.list=[]; await T.use('libshelf'); return {ok:k===1&&LW.S.pages===6,k,p:LW.S.pages};`);
-  await q('The place past the hedge, and the letter there', `T.go('overlook',320,250); await T.use('letterbox'); return {ok:LW.S.flags.secret===1};`);
+  await q('The place past the hedge', `T.go('overlook',320,250); await T.use('lastbench'); LW.player.stand(); return {ok:LW.S.flags.sat===1};`);
   await q('Every resident runs out of story gracefully', `T.vill(); let n=0; for(const id of Object.keys(LW.PEOPLE_DATA)) for(let i=0;i<7;i++){ await T.npc(id,['Just saying hello']); n++; } const left=Object.keys(LW.PEOPLE_DATA).map(id=>id+':'+(LW.PEOPLE_DATA[id].beats.length-LW.S.npc[id].heard.length)).filter(s=>!s.endsWith(':0')); return {ok:!left.length,left};`);
 
   /* the café, made with real presses */

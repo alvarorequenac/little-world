@@ -10,6 +10,8 @@ COATS = {
  "calico":  dict(B="#f0e6da", H="#f0e6da", L="#fbf4e6", P="#f0e6da", Q="#d98a48", M="#fbf4e6", F="#fbf4e6", T="#3a2f42", S="#cbbcc0", hi="#fffaf0", E="#8aa04a"),
  "grey":    dict(B="#7d7f96", H="#7d7f96", L="#9a9cb0", P="#7d7f96", Q="#7d7f96", M="#9a9cb0", F="#7d7f96", T="#6c6d84", S="#5c5d74", hi="#a4a6ba", E="#b9d08a"),
  "tuxedo":  dict(B="#2b2438", H="#2b2438", L="#f0e6da", P="#2b2438", Q="#2b2438", M="#f0e6da", F="#f0e6da", T="#2b2438", S="#1f1a2b", hi="#463c5c", E="#a9bf80"),
+ "tabby":   dict(B="#9a7a5c", H="#9a7a5c", L="#d9bf9c", P="#5e4636", Q="#5e4636", M="#e6d2b4", F="#e6d2b4", T="#7a5d46", S="#6d5240", hi="#b89674", E="#8fae5a"),
+ "cream":   dict(B="#ecc893", H="#ecc893", L="#fbeed6", P="#d9a767", Q="#d9a767", M="#fbeed6", F="#fbeed6", T="#dfb277", S="#c08f58", hi="#f8dfb6", E="#c98a3c"),
  "siamese": dict(B="#ead9bf", H="#d9c0a2", L="#f4e8d2", P="#ead9bf", Q="#6b4a44", M="#6b4a44", F="#6b4a44", T="#5a3c3a", S="#c4a98a", hi="#f8efdc", E="#6fb0d8"),
 }
 CW, CH = 22, 18
